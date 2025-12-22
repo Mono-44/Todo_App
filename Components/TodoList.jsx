@@ -13,12 +13,24 @@ export default function TodoList({
 
   console.log("isEditing", isEditing);
 
-  const handleUpdateClick = (id, text) => {
+  const handleUpdateClick =  (id, text) => {
+   
     setIsEditing(id);
     setEditedText(text);
   };
 
-  const handleSaveClick = (id) => {
+  const handleSaveClick = async(id) => {
+     const updateData = await fetch(`http://localhost:3900/put/${id}`,{
+
+      method:"Put",
+      headers:{
+        "content-type":"application/json",
+      },
+      body: JSON.stringify({text: editedText})
+
+    });
+
+
     onSaveHandle(id, editedText);
     setIsEditing(null);
   };
@@ -35,12 +47,12 @@ export default function TodoList({
           No todos yet! Add some above.
         </p>
       ) : (
-        showText?.map((text) => (
+        showText?.map((text,idx) => (
           <div
-            key={text.id}
+            key={idx}
             className="flex items-center justify-between p-3 border-b border-gray-200 last:border-b-0"
           >
-            {isEditing === text.id ? (
+            {isEditing === text._id ? (
               <input
                 type="text"
                 value={editedText}
@@ -53,11 +65,11 @@ export default function TodoList({
               </span>
             )}
             <div className="flex space-x-2">
-              {isEditing === text.id ? (
+              {isEditing === text._id ? (
                 <>
                   <button
                     className="px-4 py-2 bg-green-600 text-white font-semibold rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-200"
-                    onClick={() => handleSaveClick(text.id)}
+                    onClick={() => handleSaveClick(text._id)}
                   >
                     Save
                   </button>
@@ -72,13 +84,13 @@ export default function TodoList({
                 <>
                   <button
                     className="px-4 py-2 bg-yellow-500 text-white font-semibold rounded-md hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition duration-200"
-                    onClick={() => handleUpdateClick(text.id, text.text)}
+                    onClick={() => handleUpdateClick(text._id, text.text)}
                   >
                     Edit
                   </button>
                   <button
                     className="px-4 py-2 bg-red-600 text-white font-semibold rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 transition duration-200"
-                    onClick={() => onDeleteHandle(text.id)}
+                    onClick={() => onDeleteHandle(text._id)}
                   >
                     Delete
                   </button>

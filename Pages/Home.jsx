@@ -12,12 +12,25 @@ export default function Home() {
   }, []);
 
   const getData = async () => {
-    const getData = await fetch("http://localhost:3900/create");
+    const getData = await fetch("http://localhost:3900/get");
     const todo = await getData.json();
     setTodos(todo.find);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async(e) => {
+
+    const createData = await fetch("http://localhost:3900/post"  ,{
+      method: "POST",
+      headers:{
+        "content-type":"application/json",
+      },
+      body: JSON.stringify({text}),
+
+
+    });
+
+
+
     e.preventDefault();
     if (text.trim() !== "") {
       setNextId(nextId + 1);
@@ -26,7 +39,14 @@ export default function Home() {
     }
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
+
+       const deleteData = await fetch(`http://localhost:3900/delete/${id}`,{
+
+      method:"delete"
+     
+    });
+
     setTodos(toDos.filter((todo) => todo.id !== id));
   };
 
